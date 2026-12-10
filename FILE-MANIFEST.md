@@ -14,6 +14,7 @@ Inventario de archivos versionados del repositorio principal
 | `.gitignore` | file |
 | `.gitmodules` | file |
 | `AGENTS.md` | file |
+| `BACKLOG.md` | file |
 | `CHANGELOG.md` | file |
 | `CONTRIBUTING.md` | file |
 | `LICENSE` | file |
