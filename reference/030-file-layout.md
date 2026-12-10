@@ -7,7 +7,6 @@ latex-Super-Skills/
 ├── SKILL.md                  router
 ├── MANIFEST.toml             grafo de skills
 ├── AGENTS.md                 instrucciones para agentes que desarrollan
-├── PLAN.md                   plan de ingeniería
 ├── README.md
 ├── VERSION · CHANGELOG.md · LICENSE
 ├── CONTRIBUTING.md · SECURITY.md
@@ -45,9 +44,18 @@ latex-Super-Skills/
 │   ├── README.md
 │   ├── public/               submódulo → latex-Super-Skills-docs
 │   └── internal/             submódulo → latex-Super-Skills-docs-internal
-└── .github/workflows/
-    ├── ci.yml
-    └── refresh.yml
+│                             (PLAN.md, BACKLOG.md, ADRs, runbooks…)
+└── .github/
+    ├── dependabot.yml
+    ├── pull_request_template.md
+    ├── ISSUE_TEMPLATE/{bug_report,ci_cd_failure,feature_request,config}.yml
+    └── workflows/
+        ├── ci.yml
+        ├── pr-policy.yml
+        ├── codeql.yml
+        ├── release.yml
+        ├── sync-main-to-develop.yml
+        └── refresh.yml
 ```
 
 ## Generado y nunca versionado

@@ -9,18 +9,26 @@ Inventario de archivos versionados del repositorio principal
 |---|---|
 | `.editorconfig` | file |
 | `.gitattributes` | file |
+| `.github/ISSUE_TEMPLATE/bug_report.yml` | file |
+| `.github/ISSUE_TEMPLATE/ci_cd_failure.yml` | file |
+| `.github/ISSUE_TEMPLATE/config.yml` | file |
+| `.github/ISSUE_TEMPLATE/feature_request.yml` | file |
+| `.github/dependabot.yml` | file |
+| `.github/pull_request_template.md` | file |
 | `.github/workflows/ci.yml` | file |
+| `.github/workflows/codeql.yml` | file |
+| `.github/workflows/pr-policy.yml` | file |
 | `.github/workflows/refresh.yml` | file |
+| `.github/workflows/release.yml` | file |
+| `.github/workflows/sync-main-to-develop.yml` | file |
 | `.gitignore` | file |
 | `.gitmodules` | file |
 | `AGENTS.md` | file |
-| `BACKLOG.md` | file |
 | `CHANGELOG.md` | file |
 | `CONTRIBUTING.md` | file |
 | `LICENSE` | file |
 | `MANIFEST.toml` | file |
 | `Makefile` | file |
-| `PLAN.md` | file |
 | `README.md` | file |
 | `SECURITY.md` | file |
 | `SKILL.md` | file |
@@ -57,6 +65,8 @@ Inventario de archivos versionados del repositorio principal
 | `references/12-editorial-revistas.md` | file |
 | `references/13-comunidad-practica.md` | file |
 | `references/INDEX.md` | file |
+| `scripts/check_branch_policy.py` | file |
+| `scripts/check_conventional_title.py` | file |
 | `scripts/install.sh` | file |
 | `scripts/pipeline.sh` | file |
 | `skills/latex-bib/SKILL.md` | file |
@@ -79,6 +89,7 @@ Inventario de archivos versionados del repositorio principal
 | `tests/test_install_sh.py` | file |
 | `tests/test_mcp.py` | file |
 | `tests/test_normalize.py` | file |
+| `tests/test_policy.py` | file |
 | `tests/test_store.py` | file |
 | `tests/test_trace_metrics.py` | file |
 | `tools/kb.py` | file |
@@ -94,6 +105,7 @@ Inventario de archivos versionados del repositorio principal
 | `tools/kbstack/index.py` | file |
 | `tools/kbstack/metrics.py` | file |
 | `tools/kbstack/normalize.py` | file |
+| `tools/kbstack/policy.py` | file |
 | `tools/kbstack/registry.py` | file |
 | `tools/kbstack/search.py` | file |
 | `tools/kbstack/store.py` | file |
