@@ -12,6 +12,7 @@ Inventario de archivos versionados del repositorio principal
 | `.github/workflows/ci.yml` | file |
 | `.github/workflows/refresh.yml` | file |
 | `.gitignore` | file |
+| `.gitmodules` | file |
 | `AGENTS.md` | file |
 | `CHANGELOG.md` | file |
 | `CONTRIBUTING.md` | file |
