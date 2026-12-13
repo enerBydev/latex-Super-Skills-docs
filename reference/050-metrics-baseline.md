@@ -1,67 +1,39 @@
 # Referencia: baseline de recuperación
 
-Primera medición real de `latexkb eval` sobre el corpus local indexado. Fija
-un punto de partida reproducible para comparar cambios futuros: no es un
-objetivo de calidad, es una fotografía del estado actual.
+Medición real de `latexkb eval` sobre el corpus local indexado. Fija un punto
+de partida reproducible para comparar cambios futuros: no es un objetivo de
+calidad, es una fotografía del estado actual.
 
 ## Entorno de la medición
 
 - fecha: 2026-12-13
 - corpus: documentación local de TeX Live (`texlive-local`) sobre TinyTeX,
   con `TEXMFDOCDIR=/tmp/opencode/tinytex/.TinyTeX/texmf-dist/doc`
-- golden: `evals/golden.toml` (12 casos), `k = 5`
+- golden: `evals/golden.toml` (29 casos), `k = 5`
 - índice: 115 documentos y 4364 chunks, todos `kind = local`
   (documentación de KOMA-Script)
+- `latexkb`: 0.1.0 · Python 3.12.3 · SQLite 3.45.1 (FTS5)
 
 ## Resultado
 
 | Métrica | Valor |
 |---|---|
-| casos | 12 |
-| evaluables | 1 |
-| no evaluables | 11 |
+| casos | 29 |
+| evaluables | 2 |
+| no evaluables | 27 |
 | recall@5 | 1.0 |
 | MRR | 1.0 |
-| hits | 1 |
+| hits | 2 |
 | misses | ninguno |
 
-**Aviso de alcance:** `recall@5 = 1.0` y `MRR = 1.0` promedian un único
-caso evaluable, `thesis` (rank 1). No son evidencia de buena recuperación
-general: la cobertura real del golden es 1/12 y un solo caso no permite
-extrapolar nada sobre los otros once.
+**Aviso de alcance:** `recall@5 = 1.0` y `MRR = 1.0` promedian solo dos casos
+evaluables, `tesis-koma` y `koma-typearea`, ambos en rank 1. No son evidencia
+de buena recuperación general: la cobertura es 2/29 y el corpus es monocultura
+de KOMA-Script, así que cualquier consulta que mencione KOMA recupera
+`scrguide`. Sirve para detectar regresiones en esos casos, no para estimar la
+calidad media.
 
-## Qué caso se evalúa y por qué
-
-Solo `thesis` es evaluable. Su pregunta (*thesis book class frontmatter
-chapter bibliography*) acepta `koma-script` entre las fuentes esperadas, y el
-único corpus indexado es precisamente la documentación de KOMA-Script; por eso
-el patrón local `texlive-local/*koma-script*` existe en el índice y el caso se
-puede puntuar (recuperó `scrguide-en.pdf` en rank 1).
-
-El caso `texlive` **no** es evaluable con este corpus: su `expected` ya no
-incluye el comodín `texlive-local/*`, que casaba con cualquier documento local
-y hacía que el caso siempre "acertara" sin medir nada. Quedó como
-`texlive-guide` + `texlive-local/*texlive*`, y en TinyTeX no hay
-documentación de TeX Live instalada.
-
-## Detalle por caso
-
-| Caso | Evaluable | Rank | Recall | MRR |
-|---|---|---|---|---|
-| `tables-tabularray` | no | — | — | — |
-| `math-align` | no | — | — | — |
-| `bib-biber` | no | — | — | — |
-| `tikz-flowchart` | no | — | — | — |
-| `fonts-fontspec` | no | — | — | — |
-| `compile-error` | no | — | — | — |
-| `beamer` | no | — | — | — |
-| `thesis` | sí | 1 | 1.0 | 1.0 |
-| `accessibility` | no | — | — | — |
-| `units` | no | — | — | — |
-| `expl3` | no | — | — | — |
-| `texlive` | no | — | — | — |
-
-## Por qué 11 casos no son evaluables
+## Por qué solo 2 casos son evaluables
 
 Un caso es evaluable solo si alguno de sus `expected` existe en el índice
 (ver `tools/kbstack/evals.py`). El corpus local disponible es únicamente
@@ -72,16 +44,17 @@ No es un fallo de recuperación: es corpus ausente. Se excluyen del recall para
 no mezclar ambas cosas; por eso el resumen debe leerse junto a
 `evaluable`/`not_evaluable`.
 
-## Cambios al golden respecto de la medición anterior
+## Criterios de casos corregidos
 
-- `thesis`: se añadió `texlive-local/*koma-script*`. El caso ya aceptaba
-  `koma-script` como fuente; como la copia local se indexa con el prefijo
-  `texlive-local/`, sin ese patrón la misma documentación quedaba invisible
-  para la métrica. Es una corrección del identificador esperado, no un
-  ablandamiento del criterio.
-- `texlive`: se eliminó el comodín `texlive-local/*` (casaba con todo el
-  corpus local) y se conservó `texlive-local/*texlive*` junto a
-  `texlive-guide`.
+- `texlive`: se eliminó el comodín `texlive-local/*`, que casaba con todo el
+  corpus local y hacía que el caso siempre "acertara" sin medir nada. Queda
+  `texlive-guide` + `texlive-local/*texlive*`. En TinyTeX no está instalada la
+  guía de TeX Live, así que hoy no es evaluable.
+- `tesis-koma`: acepta `texlive-local/latex/koma-script/*`, porque la copia
+  local se indexa con el prefijo `texlive-local/`. Es corregir el
+  identificador esperado, no ablandar el criterio.
+- Los 29 casos cubren las 14+ referencias y al menos 5 errores de compilación
+  (`kind = "compile-error"`), con alternativas verificadas contra el registry.
 
 ## Receta para regenerarlo
 
@@ -105,12 +78,13 @@ incremental: los documentos sin cambios de `sha256` se saltan.
 
 ## Limitaciones conocidas
 
-- n = 1: un único caso evaluable solo sirve para detectar regresiones en ese
-  caso; no estima la calidad media de la recuperación.
+- n = 2: dos casos evaluables solo sirven para detectar regresiones en esos
+  casos; no estiman la calidad media.
+- Monocultura de corpus: toda la documentación local es KOMA-Script; los hits
+  están garantizados por esa composición.
 - El lock local guarda rutas absolutas y un `manifest_sha` que incluye
   `mtime`: el número de archivos es reproducible, el hash no entre copias.
-- `eval` pide `k` chunks y después deduplica documentos, así que un
-  documento con muchos chunks puede desplazar a otro del top-`k`. Con este
-  corpus no cambia el resultado, pero conviene tenerlo presente al ampliarlo.
-- Los números no deben compararse con otras máquinas si cambia el corpus
-  local: mismo TeX Live + mismo golden para una comparación válida.
+- `eval` pide `k` chunks y después deduplica documentos, así que un documento
+  con muchos chunks puede desplazar a otro del top-`k`.
+- Los números no deben compararse con otras máquinas si cambia el corpus:
+  mismo TeX Live + mismo golden para una comparación válida.
