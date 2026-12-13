@@ -7,7 +7,6 @@ Inventario de archivos versionados del repositorio principal
 
 | Ruta | Tipo |
 |---|---|
-| `.coverage` | file |
 | `.coveragerc` | file |
 | `.editorconfig` | file |
 | `.gitattributes` | file |
