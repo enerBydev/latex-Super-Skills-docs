@@ -94,6 +94,7 @@ Inventario de archivos versionados del repositorio principal
 | `sources/sources.lock.json` | file |
 | `tests/conftest.py` | file |
 | `tests/test_audit.py` | file |
+| `tests/test_benchmark_index.py` | file |
 | `tests/test_cli.py` | file |
 | `tests/test_compile.py` | file |
 | `tests/test_config_registry.py` | file |
