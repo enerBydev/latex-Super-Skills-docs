@@ -109,6 +109,7 @@ Inventario de archivos versionados del repositorio principal
 | `tests/test_normalize.py` | file |
 | `tests/test_notes.py` | file |
 | `tests/test_policy.py` | file |
+| `tests/test_release.py` | file |
 | `tests/test_store.py` | file |
 | `tests/test_trace_metrics.py` | file |
 | `tests/test_triage.py` | file |
@@ -130,6 +131,7 @@ Inventario de archivos versionados del repositorio principal
 | `tools/kbstack/notes.py` | file |
 | `tools/kbstack/policy.py` | file |
 | `tools/kbstack/registry.py` | file |
+| `tools/kbstack/release.py` | file |
 | `tools/kbstack/search.py` | file |
 | `tools/kbstack/store.py` | file |
 | `tools/kbstack/trace.py` | file |
