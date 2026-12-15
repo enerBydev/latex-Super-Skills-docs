@@ -111,6 +111,7 @@ Inventario de archivos versionados del repositorio principal
 | `tests/test_notes.py` | file |
 | `tests/test_policy.py` | file |
 | `tests/test_release.py` | file |
+| `tests/test_skill_protocol.py` | file |
 | `tests/test_store.py` | file |
 | `tests/test_trace_metrics.py` | file |
 | `tests/test_triage.py` | file |
