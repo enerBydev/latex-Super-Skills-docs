@@ -96,6 +96,7 @@ Inventario de archivos versionados del repositorio principal
 | `tests/test_audit.py` | file |
 | `tests/test_benchmark_index.py` | file |
 | `tests/test_cli.py` | file |
+| `tests/test_cli_fallback.py` | file |
 | `tests/test_compile.py` | file |
 | `tests/test_config_registry.py` | file |
 | `tests/test_doctor.py` | file |
@@ -120,6 +121,7 @@ Inventario de archivos versionados del repositorio principal
 | `tools/kbstack/__init__.py` | file |
 | `tools/kbstack/__main__.py` | file |
 | `tools/kbstack/audit.py` | file |
+| `tools/kbstack/bundled.py` | file |
 | `tools/kbstack/cli.py` | file |
 | `tools/kbstack/config.py` | file |
 | `tools/kbstack/doctor.py` | file |
