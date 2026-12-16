@@ -9,7 +9,10 @@ latex-super-skills (router)
 ├── latex-tables    tabular, booktabs, tabularray, longtable
 ├── latex-bib       biblatex, biber, BibTeX, .bib
 ├── latex-graphics  TikZ, pgfplots, PSTricks, Asymptote
-└── latex-debug     logs, errores, MWE, over/underfull
+├── latex-debug     logs, errores, MWE, over/underfull
+├── latex-beamer    presentaciones, frames, overlays, temas
+├── latex-thesis    tesis, preliminares, capítulos, defensa
+└── latex-paper     artículos, envío, revisión, camera-ready
 ```
 
 ## Aristas

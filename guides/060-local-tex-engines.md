@@ -55,6 +55,7 @@ pytest -m compile -v --basetemp=/tmp/compile-evidence
 
 ## Matriz probada
 
-La matriz completa (Tectonic 0.17.0 y pdfTeX, LuaHBTeX y XeTeX de TeX Live 2026
-en TinyTeX) compila los tres snippets: 12 PDFs. Los comandos exactos y las
-salidas están en el reporte de evidencia de QA-005.
+La matriz verificada (pdfTeX, LuaHBTeX y XeTeX de TeX Live 2026 en TinyTeX)
+compila los seis snippets con cada motor: 18 PDFs. Tectonic 0.17.0 se suma a la
+matriz cuando está instalado. Los comandos exactos y las salidas están en el
+reporte de evidencia de QA-005.

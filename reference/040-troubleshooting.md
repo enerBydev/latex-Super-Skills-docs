@@ -51,7 +51,7 @@ latexmk -pdf doc.tex
 
 ## Los tests de compilación se omiten
 
-`SKIPPED [3] ... sin motor TeX instalado`. Instala TeX Live o deja que CI los
+`SKIPPED [6] ... sin motor TeX instalado`. Instala TeX Live o deja que CI los
 ejecute. No es un fallo silencioso: aparece en el resumen.
 
 ## `pytest` falla por un warning

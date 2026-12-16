@@ -21,7 +21,7 @@ latex-Super-Skills/
 │   ├── golden.toml
 │   └── snippets/*.tex
 ├── inbox/                    feedback de agentes (ignorado salvo .gitkeep)
-├── references/               14 referencias + INDEX.md
+├── references/               18 referencias + INDEX.md
 ├── scripts/
 │   ├── install.sh
 │   └── pipeline.sh
@@ -31,11 +31,14 @@ latex-Super-Skills/
 │   ├── latex-tables/SKILL.md
 │   ├── latex-bib/SKILL.md
 │   ├── latex-graphics/SKILL.md
-│   └── latex-debug/SKILL.md
+│   ├── latex-debug/SKILL.md
+│   ├── latex-beamer/SKILL.md
+│   ├── latex-thesis/SKILL.md
+│   └── latex-paper/SKILL.md
 ├── sources/
 │   ├── registry.toml
 │   └── sources.lock.json
-├── tests/                    12 módulos de prueba
+├── tests/                    27 módulos de prueba
 ├── tools/
 │   ├── kb.py                 entrypoint
 │   ├── mcp_server.py         MCP stdio
