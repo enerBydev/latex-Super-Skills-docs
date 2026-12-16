@@ -119,6 +119,7 @@ Inventario de archivos versionados del repositorio principal
 | `tests/test_trace_metrics.py` | file |
 | `tests/test_triage.py` | file |
 | `tests/test_usage.py` | file |
+| `tests/test_version_consistency.py` | file |
 | `tools/kb.py` | file |
 | `tools/kbstack/__init__.py` | file |
 | `tools/kbstack/__main__.py` | file |
