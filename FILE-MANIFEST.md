@@ -116,6 +116,7 @@ Inventario de archivos versionados del repositorio principal
 | `tests/test_release.py` | file |
 | `tests/test_skill_protocol.py` | file |
 | `tests/test_store.py` | file |
+| `tests/test_tables_compile.py` | file |
 | `tests/test_trace_metrics.py` | file |
 | `tests/test_triage.py` | file |
 | `tests/test_usage.py` | file |
