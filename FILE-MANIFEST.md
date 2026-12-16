@@ -111,6 +111,7 @@ Inventario de archivos versionados del repositorio principal
 | `tests/test_normalize.py` | file |
 | `tests/test_notes.py` | file |
 | `tests/test_policy.py` | file |
+| `tests/test_reference_content.py` | file |
 | `tests/test_release.py` | file |
 | `tests/test_skill_protocol.py` | file |
 | `tests/test_store.py` | file |
